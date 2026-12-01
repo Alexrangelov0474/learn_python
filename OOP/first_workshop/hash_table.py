@@ -50,6 +50,20 @@ class HashTable:
         except KeyError:
             return default
 
+    def add(self, key, value):
+        self[key] = value
+
+    def pop(self, key, default=None):
+        try:
+            value = self[key]
+            del self[key]
+            return value
+        except KeyError:
+            if default is not None:
+                return default
+            raise
+
+
     def __setitem__(self, key, value):
         for index, pair in self._linear_probing(key):
             if pair is self.DELETED:
