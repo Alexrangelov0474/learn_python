@@ -1,14 +1,19 @@
+from __future__ import annotations
 from typing import NamedTuple, Any
 
 class Pair(NamedTuple):
     key: Any
     value: Any
 
+class Deleted:
+    pass
 
 class HashTable:
+    DELETED = Deleted()
+
     def __init__(self, capacity = 4):
         self.capacity = capacity
-        self._array: list = [None] * self.capacity
+        self._array: list[Pair | Deleted | None] = [None] * self.capacity
 
     @property
     def capacity(self):
@@ -22,7 +27,7 @@ class HashTable:
 
     @property
     def array(self):
-        return {pair for pair in self._array if pair}
+        return {pair for pair in self._array if pair not in (None, self.DELETED)}
     @property
     def _keys(self):
         return {pair.key for pair in self.array}
@@ -45,15 +50,28 @@ class HashTable:
         except KeyError:
             return default
 
-
     def __setitem__(self, key, value):
-        self._array[self.hash(key)] = Pair(key, value)
+        for index, pair in self._linear_probing(key):
+            if pair is self.DELETED:
+                continue
+            if pair is None or pair.key == key:
+                self._array[index] = Pair(key, value)
+                break
+        else:
+            self._resize()
+            self[key] = value
 
     def __getitem__(self, key):
-        pair = self._array[self.hash(key)]
-        if pair is None:
-            raise KeyError(key)
-        return pair.value
+        for _, pair in self._linear_probing(key):
+            if pair is None:
+                raise KeyError(key)
+
+            if pair is self.DELETED:
+                continue
+
+            if pair.key == key:
+                return pair.value
+        raise KeyError(key)
 
     def __len__(self):
         return len(self.array)
@@ -70,8 +88,14 @@ class HashTable:
         yield from self._keys
 
     def __delitem__(self, key):
-        if key in self:
-            self._array[self.hash(key)] = None
+        for index, pair in self._linear_probing(key):
+            if pair is None:
+                raise KeyError(key)
+            if pair is self.DELETED:
+                continue
+            if pair.key == key:
+                self._array[index] = self.DELETED
+                break
         else:
             raise KeyError(key)
 
@@ -81,6 +105,18 @@ class HashTable:
             pairs.append(f'{key!r}: {value!r}')
         return '{' + ', '.join(pairs) + '}'
 
+    def _linear_probing(self, key):
+        index = self.hash(key)
+        for _ in range(self.capacity):
+            yield index, self._array[index]
+            index = (index + 1) % self.capacity
+
+    def _resize(self):
+        copy = HashTable(capacity=self.capacity * 2)
+        for key, value in self.array:
+            copy[key] = value
+        self.capacity = copy.capacity
+        self._array = copy._array
 
 table = HashTable()
 table['name'] = 'Migel'
