@@ -1,4 +1,5 @@
 from copy import deepcopy
+from sys import maxsize
 
 
 class CustomList:
@@ -73,3 +74,34 @@ class CustomList:
             else:
                 result += len(el)
         return result
+
+    def overbound(self):
+        max_el = -maxsize
+        biggest_el_index = None
+
+        for index in range(0, len(self.__data)):
+            if isinstance(self.__data[index], int) or isinstance(self.__data[index], float):
+                element = self.__data[index]
+            else:
+                element = len(self.__data[index])
+
+            if element > max_el:
+                max_el = element
+                biggest_el_index = index
+        return biggest_el_index
+
+    def underbound(self):
+        min_el = maxsize
+        min_element_index = None
+
+        for index in range(0, len(self.__data)):
+            if isinstance(self.__data[index], int) or isinstance(self.__data[index], float):
+                element = self.__data[index]
+            else:
+                element = len(self.__data[index])
+
+            if element < min_el:
+                min_el = element
+                min_element_index = index
+        return min_element_index
+

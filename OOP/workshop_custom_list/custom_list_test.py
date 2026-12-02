@@ -122,6 +122,17 @@ class CustomListTests(TestCase):
         result = cl.sum()
         self.assertEqual(106, result)
 
+    def test_overbound(self):
+        cl = CustomList(1, 'asd',[1, 2], 'asd')
+        result =cl.overbound()
+        self.assertEqual(1, result)
+
+    def test_underbound(self):
+        cl = CustomList('asd', 2, [1,2,3])
+        result = cl.underbound()
+        self.assertEqual(1, result)
+
+
 
 if __name__ == '__main__':
     main()
