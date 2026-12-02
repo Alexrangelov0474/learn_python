@@ -88,6 +88,40 @@ class CustomListTests(TestCase):
 
         self.assertNotEqual(id(self.custom_list.get_elements()), id(result))
 
+    def test_size(self):
+        self.assertEqual([100, 2, -5, 15, 2], self.custom_list.get_elements())
+        result = self.custom_list.size()
+        self.assertEqual([100, 2, -5, 15, 2], self.custom_list.get_elements())
+        self.assertEqual(5, result)
+
+    def test_add_first(self):
+        self.assertEqual([100, 2, -5, 15, 2], self.custom_list.get_elements())
+        result = self.custom_list.add_first(2)
+        self.assertEqual([2, 100, 2, -5, 15, 2], self.custom_list.get_elements())
+        self.assertIsNone(result)
+
+    def test_dictionize(self):
+        self.assertEqual([100, 2, -5, 15, 2], self.custom_list.get_elements())
+        result = self.custom_list.dictionize()
+        self.assertEqual([100, 2, -5, 15, 2], self.custom_list.get_elements())
+        self.assertEqual({100: 2, -5: 15, 2: ' '}, result)
+
+        cl = CustomList(1, 2, 3, 4)
+        result = cl.dictionize()
+        self.assertEqual({1:2, 3:4}, result)
+
+    def test_move(self):
+        self.assertEqual([100, 2, -5, 15, 2], self.custom_list.get_elements())
+
+        result = self.custom_list.move(2)
+        self.assertEqual([100, 2, -5, 15, 2], self.custom_list.get_elements())
+        self.assertEqual([-5, 15, 2, 100, 2], result)
+
+    def test_sum(self):
+        cl = CustomList(1, [1, 2], 'asd', 100)
+        result = cl.sum()
+        self.assertEqual(106, result)
+
 
 if __name__ == '__main__':
     main()

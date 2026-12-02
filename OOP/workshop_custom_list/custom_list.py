@@ -43,3 +43,33 @@ class CustomList:
 
     def copy(self):
         return deepcopy(self.__data)
+
+    def size(self):
+        return len(self.__data)
+
+    def add_first(self, value):
+        self.__data.insert(0, value)
+
+    def dictionize(self):
+        result = {}
+        for index in range(0 ,len(self.__data), 2):
+            try:
+                result[self.__data[index]] = self.__data[index + 1]
+            except IndexError:
+                result[self.__data[index]] = ' '
+
+        return result
+
+    def move(self, count):
+        first_part = self.__data[:count]
+        second_part = self.__data[count:]
+        return second_part + first_part
+
+    def sum(self):
+        result = 0
+        for el in self.__data:
+            if isinstance(el, int) or isinstance(el, float):
+                result += el
+            else:
+                result += len(el)
+        return result
