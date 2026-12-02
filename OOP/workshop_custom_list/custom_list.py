@@ -1,0 +1,24 @@
+class CustomList:
+    def __init__(self, *args):
+        self.__data = list(args)
+
+    def append(self, el):
+        self.__data.append(el)
+        return self.__data
+
+    def get_elements(self):
+        return self.__data
+
+    def remove(self, index):
+        return self.__data.pop(index)
+
+    def get(self, index):
+        return self.__data[index]
+
+    def extend(self, iterable):
+        self.__data.extend(iterable)
+        return self.__data
+
+    def insert(self, index, el):
+        self.__data.insert(index, el)
+        return self.__data
