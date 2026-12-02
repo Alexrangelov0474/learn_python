@@ -47,6 +47,46 @@ class CustomListTests(TestCase):
         self.assertEqual([100, 2, 15, -5, 15, 2], self.custom_list.get_elements())
         self.assertEqual([100, 2, 15, -5, 15, 2], result)
 
+    def test_pop(self):
+        self.assertEqual([100, 2, -5, 15, 2], self.custom_list.get_elements())
+        result = self.custom_list.pop()
+        self.assertEqual([100, 2, -5, 15], self.custom_list.get_elements())
+        self.assertEqual(2, result)
+
+    def test_clear(self):
+        self.assertEqual([100, 2, -5, 15, 2], self.custom_list.get_elements())
+
+        result = self.custom_list.clear()
+        self.assertEqual([], self.custom_list.get_elements())
+        self.assertEqual([], self.custom_list._CustomList__data)
+
+        self.assertIsNone(result)
+
+    def test_index(self):
+        self.assertEqual([100, 2, -5, 15, 2], self.custom_list.get_elements())
+        result = self.custom_list.index(2)
+        self.assertEqual([100, 2, -5, 15, 2], self.custom_list.get_elements())
+        self.assertEqual(1, result)
+
+    def test_count(self):
+        self.assertEqual([100, 2, -5, 15, 2], self.custom_list.get_elements())
+        result = self.custom_list.count(2)
+        self.assertEqual([100, 2, -5, 15, 2], self.custom_list.get_elements())
+        self.assertEqual(2, result)
+
+    def test_reverse(self):
+        self.assertEqual([100, 2, -5, 15, 2], self.custom_list.get_elements())
+        result = self.custom_list.reverse()
+        self.assertEqual([100, 2, -5, 15, 2], self.custom_list.get_elements())
+        self.assertEqual([2, 15, -5, 2, 100], result)
+
+    def test_copy(self):
+        self.assertEqual([100, 2, -5, 15, 2], self.custom_list.get_elements())
+        result = self.custom_list.copy()
+        self.assertEqual([100, 2, -5, 15, 2], self.custom_list.get_elements())
+        self.assertEqual([100, 2, -5, 15, 2], result)
+
+        self.assertNotEqual(id(self.custom_list.get_elements()), id(result))
 
 
 if __name__ == '__main__':
