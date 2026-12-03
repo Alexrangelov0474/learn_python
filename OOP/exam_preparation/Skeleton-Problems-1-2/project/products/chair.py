@@ -7,5 +7,5 @@ class Chair(BaseProduct):
     def __init__(self, model: str, price: float):
         super().__init__(model, price, self.MATERIAL, self.SUB_TYPE)
 
-    def discount(self):
+    def discount(self) -> None:
         self.price *= 0.90
