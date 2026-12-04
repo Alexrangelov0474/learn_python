@@ -10,3 +10,7 @@ class FurnitureStore(BaseStore):
     @property
     def store_type(self) -> str:
         return 'FurnitureStore'
+
+    @property
+    def stats_title(self):
+        return '**Furniture for sale:'

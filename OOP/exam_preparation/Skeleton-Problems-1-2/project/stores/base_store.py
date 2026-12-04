@@ -66,7 +66,7 @@ class BaseStore(ABC):
         stats = [
             f"Store: {self.name}, location: {self.location}, available capacity: {self.capacity}",
             self.get_estimated_profit(),
-            self.stats_title()
+            self.stats_title
         ]
 
         for model in sorted(products_summary.keys()):

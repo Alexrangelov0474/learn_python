@@ -13,7 +13,7 @@ class FactoryManager:
         self.products: list[BaseProduct] = []
         self.stores: list[BaseStore] = []
 
-    def produce_item(self, product_type: str, model: str, price: float):
+    def produce_item(self, product_type: str, model: str, price: float) -> str:
         product_class = {'Chair': Chair, 'HobbyHorse': HobbyHorse}.get(product_type)
         if product_class is None:
             raise Exception('Invalid product type!')
@@ -21,7 +21,7 @@ class FactoryManager:
         self.products.append(product)
         return f'A product of sub-type {product.sub_type} was produced.'
 
-    def register_new_store(self, store_type: str, name: str, location: str):
+    def register_new_store(self, store_type: str, name: str, location: str) -> str:
         store_class = {'FurnitureStore': FurnitureStore, 'ToyStore': ToyStore}.get(store_type)
         if store_class is None:
             raise Exception(f'{store_type} is an invalid type of store!')
@@ -29,14 +29,15 @@ class FactoryManager:
         self.stores.append(store)
         return f'A new {store_type} was successfully registered.'
 
-    def sell_products_to_store(self, store: BaseStore, *products: BaseProduct):
+    def sell_products_to_store(self, store: BaseStore, *products: BaseProduct) -> str:
         if store.capacity < len(products):
             return f'Store {store.name} has no capacity for this purchase.'
 
-        filtered_products = [p for p in self.products if p.sub_type.lower() in store.store_type.lower()]
+        filtered_products = [p for p in products if p.sub_type.lower() in store.store_type.lower()]
 
         if not filtered_products:
             return 'Products do not match in type. Nothing sold.'
+
         for product in filtered_products:
             store.products.append(product)
             self.products.remove(product)
@@ -45,7 +46,7 @@ class FactoryManager:
 
         return f'Store {store.name} successfully purchased {len(filtered_products)} items.'
 
-    def unregister_store(self, store_name: str):
+    def unregister_store(self, store_name: str) -> str:
         store = next((s for s in self.stores if s.name == store_name), None)
         if store is None:
             raise Exception('No such store!')
@@ -55,3 +56,38 @@ class FactoryManager:
 
         self.stores.remove(store)
         return f'Successfully unregistered store {store_name}, location: {store.location}.'
+
+    def discount_products(self, product_model: str) -> str:
+        discounted_products = [p for p in self.products if p.model == product_model]
+        for product in discounted_products:
+            product.discount()
+        return f'Discount applied to {len(discounted_products)} products with model: {product_model}'
+
+    def request_store_stats(self, store_name: str) -> str:
+        store = next((s for s in self.stores if s.name == store_name), None)
+        if store is None:
+            return 'There is no store registered under this name!'
+        return store.store_stats()
+
+    def statistics(self) -> str:
+        total_price = 0
+        products_counts = {}
+        for product in self.products:
+             products_counts[product.model] = products_counts.get(product.model, 0) + 1
+             total_price += product.price
+
+        stats = [
+            f'Factory: {self.name}',
+            f'Income: {self.income:.2f}',
+            '***Products Statistics***',
+            f'Unsold Products: {len(self.products)}. Total net price: {total_price:.2f}',
+        ]
+        for model in sorted(products_counts.keys()):
+            stats.append(f'{model}: {products_counts[model]}')
+
+        stats.append(f'***Partner Stores: {len(self.stores)}***')
+        for store in sorted(self.stores, key=lambda s: s.name):
+            stats.append(store.name)
+
+        return '\n'.join(stats)
+
