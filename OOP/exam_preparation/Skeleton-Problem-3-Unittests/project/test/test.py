@@ -1,5 +1,3 @@
-from turtledemo.minimal_hanoi import play
-
 from project.soccer_player import SoccerPlayer
 from unittest import TestCase, main
 
@@ -75,7 +73,7 @@ class SoccerPlayerTests(TestCase):
         result = self.player1 < self.player2
         self.assertEqual('test_player2 is a top goal scorer! S/he scored more than test_player1.', result)
 
-        result = result = self.player2 < self.player1
+        result = self.player2 < self.player1
         self.assertEqual('test_player2 is a better goal scorer than test_player1.', result)
 
 
