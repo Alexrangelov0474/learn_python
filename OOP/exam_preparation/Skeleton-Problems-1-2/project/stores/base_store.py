@@ -1,6 +1,5 @@
 from abc import ABC, abstractmethod
 
-from OOP.polymorphism_and_abstraction.lab.robots import moley
 from project.products.base_product import BaseProduct
 
 
