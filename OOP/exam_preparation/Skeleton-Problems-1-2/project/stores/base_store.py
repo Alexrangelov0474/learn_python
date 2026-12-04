@@ -55,7 +55,7 @@ class BaseStore(ABC):
     def stats_title(self):
         pass
 
-    def store_stats(self):
+    def store_stats(self) -> str:
         products_summary = {}
         for product in self.products:
             if product.model not in products_summary:

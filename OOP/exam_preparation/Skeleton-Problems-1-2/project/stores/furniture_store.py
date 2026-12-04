@@ -12,5 +12,5 @@ class FurnitureStore(BaseStore):
         return 'FurnitureStore'
 
     @property
-    def stats_title(self):
+    def stats_title(self) -> str:
         return '**Furniture for sale:'
