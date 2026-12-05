@@ -2,10 +2,10 @@ from project.stations.base_station import BaseStation
 
 
 class ResearchStation(BaseStation):
-    AVALIBLE_CAPACITY = 5
+    AVAILABLE_CAPACITY = 5
 
     def __init__(self, name: str):
-        super().__init__(name, self.AVALIBLE_CAPACITY)
+        super().__init__(name, self.AVAILABLE_CAPACITY)
 
     def update_salaries(self, min_value: float):
         for astronaut in self.astronauts:
