@@ -12,12 +12,12 @@ class SpaceAgency:
         self.stations: list[BaseStation] = []
 
     def add_astronaut(self, astronaut_type: str, astronaut_id_number: str, astronaut_salary: float):
-        if  astronaut_type != EngineerAstronaut.SPECIALIZATION and astronaut_type != ScientistAstronaut.SPECIALIZATION:
+        if astronaut_type not in (EngineerAstronaut.SPECIALIZATION, ScientistAstronaut.SPECIALIZATION):
             raise ValueError('Invalid astronaut type!')
 
         for astronaut in self.astronauts:
             if astronaut.id_number == astronaut_id_number:
-                raise ValueError(f'"{astronaut_id_number} has been already added!')
+                raise ValueError(f'{astronaut_id_number} has been already added!')
 
         if astronaut_type == EngineerAstronaut.SPECIALIZATION:
             astronaut = EngineerAstronaut(astronaut_id_number, astronaut_salary)
@@ -28,12 +28,12 @@ class SpaceAgency:
         return f'{astronaut_id_number} is successfully hired as {astronaut_type}.'
 
     def add_station(self, station_type: str, station_name: str):
-        if station_type not in ('ResearchStation', 'MaintenanceStation') :
+        if station_type not in ('ResearchStation', 'MaintenanceStation'):
             raise ValueError('Invalid station type!')
 
         for station in self.stations:
             if station.name == station_name:
-                raise ValueError(f'"{station_name} has been already added!')
+                raise ValueError(f'{station_name} has been already added!')
 
         if station_type == 'ResearchStation':
             station = ResearchStation(station_name)
@@ -43,28 +43,28 @@ class SpaceAgency:
         self.stations.append(station)
         return f'{station_name} is successfully added as a {station_type}.'
 
-
     def assign_astronaut(self, station_name: str, astronaut_type: str):
         station = next((s for s in self.stations if s.name == station_name), None)
+
         if station is None:
             raise ValueError(f'Station {station_name} does not exist!')
 
-        astronaut = next((a for a in self.astronauts if a.specialization == astronaut_type), None)
-        if astronaut is None:
-            raise ValueError("No available astronauts of the type!")
+        astronaut = next(
+            (a for a in self.astronauts if a.specialization == astronaut_type),
+            None
+        )
 
-        if isinstance(station, ResearchStation):
-            if astronaut_type != ScientistAstronaut.SPECIALIZATION:
-                raise ValueError('Invalid astronaut specialization for this station!')
-        elif isinstance(station, MaintenanceStation):
-            if astronaut_type != EngineerAstronaut.SPECIALIZATION:
-                raise ValueError('Invalid astronaut specialization for this station!')
+        if astronaut is None:
+            raise ValueError('No available astronauts of the type!')
+
+        if station.capacity <= 0:
+            return 'This station has no available capacity.'
 
         station.astronauts.append(astronaut)
         self.astronauts.remove(astronaut)
         station.capacity -= 1
 
-        return f'{astronaut.id_number} is successfully assigned to {station_name}.'
+        return f'{astronaut.id_number} was assigned to {station_name}.'
 
     def train_astronauts(self, station: BaseStation, sessions_number: int):
         for _ in range(sessions_number):
@@ -77,7 +77,7 @@ class SpaceAgency:
 
 
     def retire_astronaut(self, station: BaseStation, astronaut_id_number: str):
-        astronaut = next((a for a in self.astronauts if a.id_number == astronaut_id_number), None)
+        astronaut = next((a for a in station.astronauts if a.id_number == astronaut_id_number), None)
         if astronaut is None or astronaut.stamina == BaseAstronaut.MAX_STAMINA:
             return 'The retirement process was canceled.'
 

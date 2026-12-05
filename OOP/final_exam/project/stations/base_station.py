@@ -25,7 +25,7 @@ class BaseStation(ABC):
 
     @capacity.setter
     def capacity(self, value):
-        if value >= 0:
+        if value < 0:
             raise ValueError('A station cannot have a negative capacity!')
         self.__capacity = value
 
@@ -42,7 +42,5 @@ class BaseStation(ABC):
         astronaut_ids = sorted(astronaut.id_number for astronaut in self.astronauts)
         astronauts = " #".join(astronaut_ids) if astronaut_ids else "N/A"
         return f'Station name: {self.name}; Astronauts: {astronauts}; Total salaries: {self.calculate_total_salaries()}'
-
-
 
 
