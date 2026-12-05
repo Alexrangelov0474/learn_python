@@ -2,6 +2,8 @@ from abc import ABC, abstractmethod
 
 
 class BaseAstronaut(ABC):
+    MAX_STAMINA = 100
+
     def __init__(self, id_number: str, salary:float, specialization: str,  stamina: int):
         self.id_number = id_number
         self.salary = salary
