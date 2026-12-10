@@ -1,5 +1,4 @@
 from abc import ABC, abstractmethod
-import re
 
 class BaseArtifact(ABC):
     def __init__(self, name: str, price: float, space_required: int):
