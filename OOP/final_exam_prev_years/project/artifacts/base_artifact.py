@@ -13,7 +13,7 @@ class BaseArtifact(ABC):
 
     @name.setter
     def name(self, value):
-        if not re.fullmatch(r'[A-Za-z0-9-]+', value):
+        if value.strip() == '':
             raise ValueError('Artifact name cannot be null or empty!')
         self.__name = value
 
@@ -41,4 +41,3 @@ class BaseArtifact(ABC):
     def artifact_information(self):
         pass
 
-    
