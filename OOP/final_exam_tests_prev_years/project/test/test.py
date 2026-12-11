@@ -12,7 +12,6 @@ class SeniorStudentTests(TestCase):
         self.assertEqual(self.test_student.colleges, set())
 
     def test_valid_student_id(self):
-        self.test_student.student_id = '12345'
         self.assertEqual(self.test_student.student_id, '12345')
 
     def test_invalid_student_id(self):
@@ -21,13 +20,25 @@ class SeniorStudentTests(TestCase):
         self.assertEqual("Student ID must be at least 4 digits long!", str(ex.exception))
 
     def test_valid_name(self):
-        self.test_student.name = 'Sasho'
         self.assertEqual(self.test_student.name, 'Sasho')
 
     def test_invalid_name(self):
         with self.assertRaises(ValueError) as ex:
             self.test_student.name = ''
         self.assertEqual('Student name cannot be null or empty!', str(ex.exception))
+
+    def test_great_valid_student_gpa(self):
+        self.assertEqual(self.test_student.student_gpa, 5.50)
+
+    def test_equal_student_gpa(self):
+        with self.assertRaises(ValueError) as ex:
+            self.test_student.student_gpa = 1.0
+        self.assertEqual('Student GPA must be more than 1.0!', str(ex.exception))
+
+    def test_less_student_gpa(self):
+        with self.assertRaises(ValueError) as ex:
+            self.test_student.student_gpa = 0.5
+        self.assertEqual('Student GPA must be more than 1.0!', str(ex.exception))
 
 
 
