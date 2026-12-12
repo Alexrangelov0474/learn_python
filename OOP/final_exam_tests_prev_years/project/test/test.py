@@ -58,6 +58,16 @@ class SeniorStudentTests(TestCase):
             self.test_student.student_gpa = 0.5
         self.assertEqual('Student GPA must be more than 1.0!', str(ex.exception))
 
+    def test_valid_student_gpa_with_very_small_difference(self):
+        self.test_student.student_gpa = 1.00001
+        self.assertEqual(self.test_student.student_gpa, 1.00001)
+
+    def test_invalid_student_gpa_with_very_small_difference(self):
+        with self.assertRaises(ValueError) as ex:
+            self.test_student.student_gpa = 0.99999
+        self.assertEqual('Student GPA must be more than 1.0!', str(ex.exception))
+
+
     def test_apply_to_college_valid_gpa_and_collage_with_small_letters(self):
         result = self.test_student.apply_to_college(5.00, 'bfu')
 
