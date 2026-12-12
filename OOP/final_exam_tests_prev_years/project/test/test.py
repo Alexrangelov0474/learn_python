@@ -86,6 +86,27 @@ class SeniorStudentTests(TestCase):
         self.assertEqual(result, 'Application failed!')
         self.assertNotIn('BFU', self.test_student.colleges)
 
+    def test_apply_to_college_gpa_required_equal_to_gpa_student(self):
+        result = self.test_student.apply_to_college(5.50, 'BFU')
+        self.assertEqual(result, 'Sasho successfully applied to BFU.')
+        self.assertIn('BFU', self.test_student.colleges)
+
+    def test_apply_to_college_add_same_colleges(self):
+        result = self.test_student.apply_to_college(5.50, 'BFU')
+        self.assertEqual(result, 'Sasho successfully applied to BFU.')
+        self.assertIn('BFU', self.test_student.colleges)
+        result = self.test_student.apply_to_college(5.50, 'bfu')
+        self.assertNotIn('bfu', self.test_student.colleges)
+        self.assertIn('BFU', self.test_student.colleges)
+
+    def test_apply_to_college_apply_two_colleges(self):
+        result = self.test_student.apply_to_college(5.50, 'BFU')
+        self.assertEqual(result, 'Sasho successfully applied to BFU.')
+        result = self.test_student.apply_to_college(5.50, 'SU')
+        self.assertEqual(result, 'Sasho successfully applied to SU.')
+        self.assertIn('BFU', self.test_student.colleges)
+        self.assertIn('SU', self.test_student.colleges)
+
     def test_update_valid_gpa(self):
         result = self.test_student.update_gpa(3.00)
 
