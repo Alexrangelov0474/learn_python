@@ -58,6 +58,17 @@ class SeniorStudentTests(TestCase):
         self.assertEqual(result, 'Application failed!')
         self.assertNotIn('BFU', self.test_student.colleges)
 
+    def test_update_valid_gpa(self):
+        result = self.test_student.update_gpa(3.00)
+
+        self.assertEqual(result, 'Student GPA was successfully updated.')
+        self.assertEqual(self.test_student.student_gpa, 3.00)
+
+    def test_update_invalid_gpa(self):
+        result = self.test_student.update_gpa(0.5)
+
+        self.assertEqual(result, 'The GPA has not been changed!')
+        self.assertEqual(self.test_student.student_gpa, 5.50)
 
 
 
