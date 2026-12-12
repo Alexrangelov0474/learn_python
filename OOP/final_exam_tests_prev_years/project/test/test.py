@@ -40,11 +40,26 @@ class SeniorStudentTests(TestCase):
             self.test_student.student_gpa = 0.5
         self.assertEqual('Student GPA must be more than 1.0!', str(ex.exception))
 
-    def test_apply_to_college_valid(self):
+    def test_apply_to_college_valid_gpa_and_collage_with_small_letters(self):
         result = self.test_student.apply_to_college(5.00, 'bfu')
 
         self.assertEqual(result, 'Sasho successfully applied to bfu.')
         self.assertIn('BFU', self.test_student.colleges)
+
+    def test_apply_to_college_valid_gpa_and_collage_with_big_letters(self):
+        result = self.test_student.apply_to_college(5.00, 'BFU')
+
+        self.assertEqual(result, 'Sasho successfully applied to BFU.')
+        self.assertIn('BFU', self.test_student.colleges)
+
+    def test_apply_to_college_invalid_gpa(self):
+        result = self.test_student.apply_to_college(6.00, 'bfu')
+
+        self.assertEqual(result, 'Application failed!')
+        self.assertNotIn('BFU', self.test_student.colleges)
+
+
+
 
 if __name__ == "__main__":
     main()
