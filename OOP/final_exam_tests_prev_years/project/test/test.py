@@ -70,6 +70,13 @@ class SeniorStudentTests(TestCase):
         self.assertEqual(result, 'The GPA has not been changed!')
         self.assertEqual(self.test_student.student_gpa, 5.50)
 
+    def test_equal_students(self):
+        second_student = SeniorStudent('54321', 'Ivan', 5.50)
+        self.assertEqual(self.test_student, second_student)
+
+    def test_not_equal_students(self):
+        second_student = SeniorStudent('54321', 'Ivan', 4.50)
+        self.assertNotEquals(self.test_student, second_student)
 
 
 if __name__ == "__main__":
