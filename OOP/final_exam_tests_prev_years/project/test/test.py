@@ -19,12 +19,30 @@ class SeniorStudentTests(TestCase):
             self.test_student.student_id = '123'
         self.assertEqual("Student ID must be at least 4 digits long!", str(ex.exception))
 
+    def test_student_id_strip(self):
+        self.test_student.student_id = ' 1234 '
+        self.assertEqual(self.test_student.student_id, '1234')
+
+    def test_student_id_short_and_strip(self):
+        with self.assertRaises(ValueError) as ex:
+            self.test_student.student_id = ' 12 '
+        self.assertEqual('Student ID must be at least 4 digits long!', str(ex.exception))
+
     def test_valid_name(self):
         self.assertEqual(self.test_student.name, 'Sasho')
 
     def test_invalid_name(self):
         with self.assertRaises(ValueError) as ex:
             self.test_student.name = ''
+        self.assertEqual('Student name cannot be null or empty!', str(ex.exception))
+
+    def test_two_names_len(self):
+        self.test_student.name = 'Alex Rangelov'
+        self.assertEqual(self.test_student.name, 'Alex Rangelov')
+
+    def test_name_with_multiple_spaces(self):
+        with self.assertRaises(ValueError) as ex:
+            self.test_student.name = '    '
         self.assertEqual('Student name cannot be null or empty!', str(ex.exception))
 
     def test_great_valid_student_gpa(self):
@@ -76,7 +94,7 @@ class SeniorStudentTests(TestCase):
 
     def test_not_equal_students(self):
         second_student = SeniorStudent('54321', 'Ivan', 4.50)
-        self.assertNotEquals(self.test_student, second_student)
+        self.assertNotEqual(self.test_student, second_student)
 
 
 if __name__ == "__main__":
