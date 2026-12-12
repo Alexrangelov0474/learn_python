@@ -45,6 +45,10 @@ class SeniorStudentTests(TestCase):
             self.test_student.name = '    '
         self.assertEqual('Student name cannot be null or empty!', str(ex.exception))
 
+    def test_name_with_multiple_internal_spaces(self):
+        self.test_student.name = 'Alex   Rangelov'
+        self.assertEqual(self.test_student.name, 'Alex   Rangelov')
+
     def test_great_valid_student_gpa(self):
         self.assertEqual(self.test_student.student_gpa, 5.50)
 
@@ -92,12 +96,10 @@ class SeniorStudentTests(TestCase):
         self.assertIn('BFU', self.test_student.colleges)
 
     def test_apply_to_college_add_same_colleges(self):
-        result = self.test_student.apply_to_college(5.50, 'BFU')
-        self.assertEqual(result, 'Sasho successfully applied to BFU.')
-        self.assertIn('BFU', self.test_student.colleges)
-        result = self.test_student.apply_to_college(5.50, 'bfu')
-        self.assertNotIn('bfu', self.test_student.colleges)
-        self.assertIn('BFU', self.test_student.colleges)
+        self.test_student.apply_to_college(5.50, 'BFU')
+        self.test_student.apply_to_college(5.50, 'bfu')
+
+        self.assertEqual(self.test_student.colleges, {'BFU'})
 
     def test_apply_to_college_apply_two_colleges(self):
         result = self.test_student.apply_to_college(5.50, 'BFU')
@@ -119,12 +121,35 @@ class SeniorStudentTests(TestCase):
         self.assertEqual(result, 'The GPA has not been changed!')
         self.assertEqual(self.test_student.student_gpa, 5.50)
 
+    def test_update_gpa_equal_boundary(self):
+        result = self.test_student.update_gpa(1.0)
+
+        self.assertEqual(result, 'The GPA has not been changed!')
+        self.assertEqual(self.test_student.student_gpa, 5.50)
+
+    def test_update_gpa_boundary(self):
+        result = self.test_student.update_gpa(1.01)
+
+        self.assertEqual(result, 'Student GPA was successfully updated.')
+        self.assertEqual(self.test_student.student_gpa, 1.01)
+
+    def test_update_gpa_no_change(self):
+        result = self.test_student.update_gpa(5.50)
+
+        self.assertEqual(result, 'Student GPA was successfully updated.')
+        self.assertEqual(self.test_student.student_gpa, 5.50)
+
     def test_equal_students(self):
         second_student = SeniorStudent('54321', 'Ivan', 5.50)
         self.assertEqual(self.test_student, second_student)
 
     def test_not_equal_students(self):
         second_student = SeniorStudent('54321', 'Ivan', 4.50)
+        self.assertNotEqual(self.test_student, second_student)
+
+    def test_not_equal_students_with_higher_gpa(self):
+        second_student = SeniorStudent('54321', 'Ivan', 5.75)
+
         self.assertNotEqual(self.test_student, second_student)
 
 
