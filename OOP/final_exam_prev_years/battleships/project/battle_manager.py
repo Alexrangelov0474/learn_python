@@ -100,4 +100,24 @@ class BattleManager:
 
         return 'Both ships survived the battle.'
 
+    def get_statistics(self):
+        available_ships = [ship for ship in self.ships if ship.is_available]
+        available_ships_count = len(available_ships)
+        ships_names = ', '.join(ship.name for ship in available_ships)
+        zones = sorted(self.zones, key=lambda z: z.code)
+        zones_info = '\n'.join(zone.zone_info() for zone in zones)
+        ships_info = f'#{ships_names}#' if ships_names else ""
+        zones_count = len(zones)
+
+        result = [f'Available Battleships: {available_ships_count}']
+        if ships_info:
+            result.append(ships_info)
+
+        result.append('***Zones Statistics:***')
+        result.append(f'Total Zones: {zones_count}')
+
+        if zones_info:
+            result.append(zones_info)
+
+        return '\n'.join(result)
 

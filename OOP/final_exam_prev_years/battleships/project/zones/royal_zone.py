@@ -16,7 +16,7 @@ class RoyalZone(BaseZone):
 
         ship_names = ', '.join(ship.name for ship in current_ships)
 
-        info = (f'"@Royal Zone Statistics@\n'
+        info = (f'@Royal Zone Statistics@\n'
                 f'Code: {self.code}; Volume: {self.volume}\n'
                 f'Battleships currently in the Royal Zone: {battleships_total_count}, {pirateships_count} out of them are Pirate Battleships.')
 
