@@ -26,7 +26,7 @@ class BattleManager:
             raise Exception('Invalid zone type!')
 
         code = next((c for c in self.zones if c.code == zone_code), None)
-        if code:
+        if code is not None:
             raise Exception('Zone already exists!')
 
         zone_class = self.ZONE_TYPES[zone_type]
@@ -63,5 +63,41 @@ class BattleManager:
         ship.is_available = False
         zone.volume -= 1
         return f'Ship {ship.name} successfully participated in zone {zone.code}.'
+
+    def remove_battleship(self, ship_name: str):
+        ship = next((ship for ship in self.ships if ship.name == ship_name), None)
+        if ship is  None:
+            return 'No ship with this name!'
+
+        if not ship.is_available:
+            return 'The ship participates in zone battles! Removal is impossible!'
+
+        self.ships.remove(ship)
+        return f'Successfully removed ship {ship_name}.'
+
+    def start_battle(self, zone: BaseZone):
+
+        strongest_attacker = max((ship for ship in zone.ships if ship.is_attacking), key=lambda s: s.hit_strength, default=None)
+        healthiest_enemy = max((ship for ship in zone.ships if not ship.is_attacking), key=lambda s: s.health, default=None)
+
+
+
+        if strongest_attacker is None or healthiest_enemy is None:
+            return 'Not enough participants. The battle is canceled.'
+
+        strongest_attacker.attack()
+        healthiest_enemy.take_damage(strongest_attacker)
+
+        if healthiest_enemy.health <= 0:
+            zone.ships.remove(healthiest_enemy)
+            self.ships.remove(healthiest_enemy)
+            return f'{healthiest_enemy.name} lost the battle and was sunk.'
+
+        elif strongest_attacker.ammunition <= 0:
+            zone.ships.remove(strongest_attacker)
+            self.ships.remove(strongest_attacker)
+            return f'{strongest_attacker.name} ran out of ammunition and leaves.'
+
+        return 'Both ships survived the battle.'
 
 
