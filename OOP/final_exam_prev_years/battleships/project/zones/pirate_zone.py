@@ -5,12 +5,13 @@ from project.zones.base_zone import BaseZone
 class PirateZone(BaseZone):
     VOLUME = 8
     def __init__(self, code: str):
+        self.zone_type = 'PirateZone'
         super().__init__(code, self.VOLUME)
 
     def zone_info(self):
         current_ships = self.get_ships()
         battleships_total_count = len(current_ships)
-        royalbattleships_count = sum(1 for ship in current_ships if isinstance(ship, RoyalBattleship))
+        royalbattleships_count = sum(1 for ship in current_ships if ship.ship_type == 'RoyalBattleship')
 
         ship_names = ', '.join(ship.name for ship in current_ships)
 

@@ -5,6 +5,7 @@ class RoyalBattleship(BaseBattleship):
     AMMUNITIONS = 100
 
     def __init__(self, name: str, health: int, hit_strength: int):
+        self.ship_type = 'RoyalBattleship'
         super().__init__(name, health, hit_strength, self.AMMUNITIONS)
 
     def attack(self):
