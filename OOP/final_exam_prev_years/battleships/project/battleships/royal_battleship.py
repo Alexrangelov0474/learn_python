@@ -5,10 +5,10 @@ class RoyalBattleship(BaseBattleship):
     AMMUNITIONS = 100
 
     def __init__(self, name: str, health: int, hit_strength: int):
-        super().__init__(name, health, hit_strength, self.AMMUNATIONS)
+        super().__init__(name, health, hit_strength, self.AMMUNITIONS)
 
     def attack(self):
-        if (self.AMMUNITIONS - 25) < 0:
-            self.AMMUNITIONS = 0
+        if (self.ammunition - 25) < 0:
+            self.ammunition = 0
         else:
-            self.AMMUNITIONS -= 25
+            self.ammunition -= 25

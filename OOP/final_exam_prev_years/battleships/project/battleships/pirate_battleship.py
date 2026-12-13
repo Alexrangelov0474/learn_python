@@ -8,10 +8,10 @@ class PirateBattleship(BaseBattleship):
         super().__init__(name, health, hit_strength, self.AMMUNITIONS)
 
     def attack(self):
-        if (self.AMMUNITIONS - 10) < 0:
-            self.AMMUNITIONS = 0
+        if (self.ammunition - 10) < 0:
+            self.ammunition = 0
         else:
-            self.AMMUNITIONS -= 25
+            self.ammunition -= 10
 
 
 
