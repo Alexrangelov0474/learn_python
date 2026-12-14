@@ -110,6 +110,35 @@ class FurnitureTests(TestCase):
         self.test_furniture.dimensions = (200.2, 30.3, 20.15)
         self.assertEqual(self.test_furniture.dimensions, (200.2, 30.3, 20.15))
 
+    def test_weight_as_none(self):
+        self.test_furniture.weight = None
+        self.assertEqual(self.test_furniture.weight, None)
+
+    def test_weight_with_big_negative_number(self):
+        with self.assertRaises(ValueError) as ex:
+            self.test_furniture.weight = -10000
+        self.assertEqual('Weight must be greater than zero.', str(ex.exception))
+
+    def test_weight_with_small_negative_float_number(self):
+        with self.assertRaises(ValueError) as ex:
+            self.test_furniture.weight = -0.1
+        self.assertEqual('Weight must be greater than zero.', str(ex.exception))
+
+    def test_weight_with_small_positive_int_number(self):
+        self.test_furniture.weight = 1
+        self.assertEqual(self.test_furniture.weight, 1)
+
+    def test_weight_with_big_positive_int_number(self):
+        self.test_furniture.weight = 10000000
+        self.assertEqual(self.test_furniture.weight, 10000000)
+
+    def test_weight_with_small_positive_float_number(self):
+        self.test_furniture.weight = 0.1
+        self.assertEqual(self.test_furniture.weight, 0.1)
+
+    def test_weight_with_big_positive_float_number(self):
+        self.test_furniture.weight = 3123.99393
+        self.assertEqual(self.test_furniture.weight, 3123.99393)
 
 
 
