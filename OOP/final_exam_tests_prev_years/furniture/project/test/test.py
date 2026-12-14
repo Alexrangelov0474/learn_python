@@ -12,9 +12,6 @@ class FurnitureTests(TestCase):
         self.assertEqual(self.test_furniture.in_stock, True)
         self.assertEqual(self.test_furniture.weight, 35.5)
 
-    def test_valid_model(self):
-        self.assertEqual(self.test_furniture.model, 'Sofa')
-
     def test_model_with_name_and_spaces(self):
         self.test_furniture.model = '  Sofa  '
         self.assertEqual(self.test_furniture.model, '  Sofa  ')
@@ -33,6 +30,10 @@ class FurnitureTests(TestCase):
         self.test_furniture.model = 'a' * 50
         self.assertEqual(self.test_furniture.model, 'a' * 50)
 
+    def test_model_with_only_spaces(self):
+        with self.assertRaises(ValueError):
+            self.test_furniture.model = ' ' * 50
+
     def test_model_with_numbers_as_string(self):
         self.test_furniture.model = '12345'
         self.assertEqual(self.test_furniture.model, '12345')
@@ -40,7 +41,7 @@ class FurnitureTests(TestCase):
     def test_valid_price(self):
         self.assertEqual(self.test_furniture.price, 450.0)
 
-    def test_with_border_price(self):
+    def test_price_with_small_positive_value(self):
         self.test_furniture.price = 0.1
         self.assertEqual(self.test_furniture.price, 0.1)
 
@@ -58,9 +59,56 @@ class FurnitureTests(TestCase):
         self.test_furniture.price = 0.0
         self.assertEqual(self.test_furniture.price, 0.0)
 
+    def test_valid_dimensions(self):
+        self.assertEqual(self.test_furniture.dimensions, (200, 90, 85))
 
+    def test_dimension_with_two_params(self):
+        with self.assertRaises(ValueError) as ex:
+            self.test_furniture.dimensions = (200, 30)
+        self.assertEqual('Dimensions tuple must contain 3 integers.', str(ex.exception))
 
+    def test_dimension_with_one_params(self):
+        with self.assertRaises(ValueError) as ex:
+            self.test_furniture.dimensions = (200,)
+        self.assertEqual('Dimensions tuple must contain 3 integers.', str(ex.exception))
 
+    def test_dimension_with_more_than_three_params(self):
+        with self.assertRaises(ValueError) as ex:
+            self.test_furniture.dimensions = (200, 30, 20, 50)
+        self.assertEqual('Dimensions tuple must contain 3 integers.', str(ex.exception))
+
+    def test_dimension_with_empty_tuple(self):
+        with self.assertRaises(ValueError) as ex:
+            self.test_furniture.dimensions = ()
+        self.assertEqual('Dimensions tuple must contain 3 integers.', str(ex.exception))
+
+    def test_dimension_with_small_numbers(self):
+        self.test_furniture.dimensions = (1, 2, 3)
+        self.assertEqual(self.test_furniture.dimensions, (1, 2, 3))
+
+    def test_dimension_with_three_negative_params(self):
+        with self.assertRaises(ValueError) as ex:
+            self.test_furniture.dimensions = (-200, -30, -20)
+        self.assertEqual('Dimensions tuple must contain integers greater than zero.', str(ex.exception))
+
+    def test_dimension_with_negative_param(self):
+        with self.assertRaises(ValueError) as ex:
+            self.test_furniture.dimensions = (-200, 30, 20)
+        self.assertEqual('Dimensions tuple must contain integers greater than zero.', str(ex.exception))
+
+    def test_dimension_with_zero_param(self):
+        with self.assertRaises(ValueError) as ex:
+            self.test_furniture.dimensions = (200, 0, 20)
+        self.assertEqual('Dimensions tuple must contain integers greater than zero.', str(ex.exception))
+
+    def test_dimension_with_one_zero_and_one_negative_params(self):
+        with self.assertRaises(ValueError) as ex:
+            self.test_furniture.dimensions = (-200, 0, 20)
+        self.assertEqual('Dimensions tuple must contain integers greater than zero.', str(ex.exception))
+
+    def test_dimension_with_float_params(self):
+        self.test_furniture.dimensions = (200.2, 30.3, 20.15)
+        self.assertEqual(self.test_furniture.dimensions, (200.2, 30.3, 20.15))
 
 
 
