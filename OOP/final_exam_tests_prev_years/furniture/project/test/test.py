@@ -9,7 +9,7 @@ class FurnitureTests(TestCase):
         self.assertEqual(self.test_furniture.model, 'Sofa')
         self.assertEqual(self.test_furniture.price, 450.0)
         self.assertEqual(self.test_furniture.dimensions, (200, 90, 85))
-        self.assertEqual(self.test_furniture.in_stock, True)
+        self.assertTrue(self.test_furniture.in_stock)
         self.assertEqual(self.test_furniture.weight, 35.5)
 
     def test_init_with_default_values(self):
