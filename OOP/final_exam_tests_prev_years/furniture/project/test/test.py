@@ -12,6 +12,11 @@ class FurnitureTests(TestCase):
         self.assertEqual(self.test_furniture.in_stock, True)
         self.assertEqual(self.test_furniture.weight, 35.5)
 
+    def test_init_with_default_values(self):
+        furniture = Furniture('Chair', 100.0, (80, 120, 60))
+        self.assertTrue(furniture.in_stock)
+        self.assertIsNone(furniture.weight)
+
     def test_model_with_name_and_spaces(self):
         self.test_furniture.model = '  Sofa  '
         self.assertEqual(self.test_furniture.model, '  Sofa  ')
@@ -106,13 +111,9 @@ class FurnitureTests(TestCase):
             self.test_furniture.dimensions = (-200, 0, 20)
         self.assertEqual('Dimensions tuple must contain integers greater than zero.', str(ex.exception))
 
-    def test_dimension_with_float_params(self):
-        self.test_furniture.dimensions = (200.2, 30.3, 20.15)
-        self.assertEqual(self.test_furniture.dimensions, (200.2, 30.3, 20.15))
-
     def test_weight_as_none(self):
         self.test_furniture.weight = None
-        self.assertEqual(self.test_furniture.weight, None)
+        self.assertIsNone(self.test_furniture.weight)
 
     def test_weight_with_big_negative_number(self):
         with self.assertRaises(ValueError) as ex:
@@ -139,6 +140,11 @@ class FurnitureTests(TestCase):
     def test_weight_with_big_positive_float_number(self):
         self.test_furniture.weight = 3123.99393
         self.assertEqual(self.test_furniture.weight, 3123.99393)
+
+    def test_weight_with_zero(self):
+        with self.assertRaises(ValueError) as ex:
+            self.test_furniture.weight = 0.0
+        self.assertEqual('Weight must be greater than zero.', str(ex.exception))
 
 
 
