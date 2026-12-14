@@ -155,6 +155,16 @@ class FurnitureTests(TestCase):
         status = self.test_furniture.get_available_status()
         self.assertEqual(status, "Model: Sofa is currently unavailable.")
 
+    def test_valid_get_specifications(self):
+        status = self.test_furniture.get_specifications()
+        self.assertEqual(status, "Model: Sofa has the following dimensions: 200mm x 90mm x 85mm and weighs: 35.5")
+
+    def test_get_specifications_with_none_weight(self):
+        self.test_furniture.weight = None
+        status = self.test_furniture.get_specifications()
+        self.assertEqual(status, "Model: Sofa has the following dimensions: 200mm x 90mm x 85mm and weighs: N/A")
+
+
 
 if __name__ == '__main__':
     main()
