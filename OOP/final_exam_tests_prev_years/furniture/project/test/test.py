@@ -146,6 +146,14 @@ class FurnitureTests(TestCase):
             self.test_furniture.weight = 0.0
         self.assertEqual('Weight must be greater than zero.', str(ex.exception))
 
+    def test_get_available_status(self):
+        status = self.test_furniture.get_available_status()
+        self.assertEqual(status, "Model: Sofa is currently in stock.")
+
+    def test_not_in_stock_item_get_available_status(self):
+        self.test_furniture.in_stock = False
+        status = self.test_furniture.get_available_status()
+        self.assertEqual(status, "Model: Sofa is currently unavailable.")
 
 
 if __name__ == '__main__':
