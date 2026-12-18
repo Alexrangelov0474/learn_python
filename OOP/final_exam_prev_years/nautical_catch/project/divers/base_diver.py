@@ -48,7 +48,7 @@ class BaseDiver(ABC):
             self.competition_points += round(fish.points, 1)
 
     def update_health_status(self) -> None:
-        self.has_health_issue = [True if self.has_health_issue == False else False]
+        self.has_health_issue = not self.has_health_issue
 
     def __str__(self):
-        return f'{self.__class__.__name__}: [Name: {self.name}, Oxygen level left: {self.oxygen_level}, Fish caught: {len(self.catch)}, Points earned: {self.competition_points}]'
+        return f'{self.__class__.__name__}: [Name: {self.name}, Oxygen level left: {self.oxygen_level}, Fish caught: {len(self.catch)}, Points earned: {self.competition_points:.1f}]'
