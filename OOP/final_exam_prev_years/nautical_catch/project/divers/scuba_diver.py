@@ -2,7 +2,7 @@ from project.divers.base_diver import BaseDiver
 
 
 class ScubaDiver(BaseDiver):
-    OXYGEN_LEVEL = 120
+    OXYGEN_LEVEL = 540
     OXY_DECREASE_INDEX = 0.30
 
     def __init__(self, name: str):
