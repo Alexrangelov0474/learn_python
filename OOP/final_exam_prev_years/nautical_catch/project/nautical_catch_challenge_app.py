@@ -81,5 +81,12 @@ class NauticalCatchChallengeApp:
 
         return result
 
+    def health_recovery(self):
+        heal_counter = 0
+        unhealthy_divers = [d for d in self.divers if d.has_health_issue == True]
 
-
+        for diver in unhealthy_divers:
+            diver.update_health_status()
+            diver.renew_oxy()
+            heal_counter += 1
+        return f'Divers recovered: {heal_counter}'
