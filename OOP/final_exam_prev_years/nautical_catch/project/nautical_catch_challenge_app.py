@@ -90,3 +90,11 @@ class NauticalCatchChallengeApp:
             diver.renew_oxy()
             heal_counter += 1
         return f'Divers recovered: {heal_counter}'
+
+    def diver_catch_report(self, diver_name: str):
+        data = f'**{diver_name} Catch Report**\n'
+        for fish in self.fish_list:
+            data += f'{fish.fish_details()}\n'
+
+        return data
+
