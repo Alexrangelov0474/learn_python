@@ -21,7 +21,7 @@ class NauticalCatchChallengeApp:
         self.divers: list[BaseDiver] = []
         self.fish_list: list[BaseFish] = []
 
-    def dive_into_competition(self, diver_type: str, diver_name: str):
+    def dive_into_competition(self, diver_type: str, diver_name: str) -> str:
         if diver_type not in self.DIVER_TYPES:
             return f'{diver_type} is not allowed in our competition.'
 
@@ -34,7 +34,7 @@ class NauticalCatchChallengeApp:
 
         return f'{diver_name} is successfully registered for the competition as a {diver_type}.'
 
-    def swim_into_competition(self, fish_type: str, fish_name: str, points: float):
+    def swim_into_competition(self, fish_type: str, fish_name: str, points: float) -> str:
         if fish_type not in self.FISH_TYPES:
             return f'{fish_type} is forbidden for chasing in our competition.'
 
@@ -46,3 +46,33 @@ class NauticalCatchChallengeApp:
         self.fish_list.append(fish)
 
         return f'{fish_name} is allowed for chasing as a {fish_type}.'
+
+    def chase_fish(self, diver_name: str, fish_name: str, is_lucky: bool) -> str:
+        diver = next((d for d in self.divers if d.name == diver_name), None)
+        fish = next((f for f in self.fish_list if f.name == fish_name), None)
+
+        if diver is None:
+            return f'{diver_name} is not registered for the competition.'
+
+        if fish is None:
+            return f'The {fish_name} is not allowed to be caught in this competition.'
+
+        if diver.has_health_issue is True:
+            return f'{diver_name} will not be allowed to dive, due to health issues.'
+
+        if diver.oxygen_level < fish.time_to_catch:
+            return f'{diver_name} missed a good {fish_name}.'
+        elif diver.oxygen_level == fish.time_to_catch:
+            if is_lucky == True:
+                diver.hit(fish)
+                return f'{diver_name} hits a {fish.points}pt. {fish_name}.'
+            else:
+                diver.miss(fish.time_to_catch)
+                return f'{diver_name} missed a good {fish_name}.'
+        else:
+            diver.hit(fish)
+            return f'{diver_name} hits a {fish.points}pt. {fish_name}.'
+
+
+
+
