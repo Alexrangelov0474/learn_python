@@ -92,9 +92,14 @@ class NauticalCatchChallengeApp:
         return f'Divers recovered: {heal_counter}'
 
     def diver_catch_report(self, diver_name: str):
+        diver = next((d for d in self.divers if d.name == diver_name), None)
+
         data = f'**{diver_name} Catch Report**\n'
-        for fish in self.fish_list:
+
+        for fish in diver.catch:
             data += f'{fish.fish_details()}\n'
 
         return data
+
+
 
