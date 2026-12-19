@@ -6,7 +6,6 @@ from project.fish.base_fish import BaseFish
 from project.fish.deep_sea_fish import DeepSeaFish
 from project.fish.predatory_fish import PredatoryFish
 
-
 class NauticalCatchChallengeApp:
     DIVER_TYPES = {
         'FreeDiver': FreeDiver,
@@ -16,7 +15,6 @@ class NauticalCatchChallengeApp:
         'PredatoryFish': PredatoryFish,
         'DeepSeaFish': DeepSeaFish
     }
-
 
     def __init__(self):
         self.divers: list[BaseDiver] = []
@@ -81,7 +79,7 @@ class NauticalCatchChallengeApp:
 
         return result
 
-    def health_recovery(self):
+    def health_recovery(self) -> str:
         heal_counter = 0
         unhealthy_divers = [d for d in self.divers if d.has_health_issue == True]
 
@@ -91,7 +89,7 @@ class NauticalCatchChallengeApp:
             heal_counter += 1
         return f'Divers recovered: {heal_counter}'
 
-    def diver_catch_report(self, diver_name: str):
+    def diver_catch_report(self, diver_name: str) -> str:
         diver = next((d for d in self.divers if d.name == diver_name), None)
 
         data = f'**{diver_name} Catch Report**\n'
@@ -101,7 +99,7 @@ class NauticalCatchChallengeApp:
 
         return data.rstrip()
 
-    def competition_statistics(self):
+    def competition_statistics(self) -> str:
         sorted_divers = sorted(self.divers, key=lambda d: (-d.competition_points, -len(d.catch), d.name))
         filtered_divers = filter(lambda d: not d.has_health_issue, sorted_divers)
 

@@ -6,6 +6,6 @@ class PredatoryFish(BaseFish):
     def __init__(self, name: str, points: float):
         super().__init__(name, points, self.TIME_TO_CATCH)
 
-    def fish_details(self):
+    def fish_details(self) -> str:
         return f'{self.__class__.__name__}: {self.name} [Points: {self.points}, Time to Catch: {self.time_to_catch} seconds]'
 

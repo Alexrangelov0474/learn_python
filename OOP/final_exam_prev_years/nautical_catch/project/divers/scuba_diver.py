@@ -17,5 +17,5 @@ class ScubaDiver(BaseDiver):
         else:
             self.oxygen_level -= used_oxy
 
-    def renew_oxy(self):
+    def renew_oxy(self) -> None:
         self.oxygen_level = self.OXYGEN_LEVEL
