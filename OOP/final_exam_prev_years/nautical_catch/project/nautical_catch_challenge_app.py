@@ -1,3 +1,4 @@
+
 from project.divers.base_diver import BaseDiver
 from project.divers.free_diver import FreeDiver
 from project.divers.scuba_diver import ScubaDiver
@@ -57,22 +58,28 @@ class NauticalCatchChallengeApp:
         if fish is None:
             return f'The {fish_name} is not allowed to be caught in this competition.'
 
-        if diver.has_health_issue is True:
+        if diver.has_health_issue:
             return f'{diver_name} will not be allowed to dive, due to health issues.'
 
         if diver.oxygen_level < fish.time_to_catch:
-            return f'{diver_name} missed a good {fish_name}.'
+            diver.miss(fish.time_to_catch)
+            result = f'{diver_name} missed a good {fish_name}.'
+
         elif diver.oxygen_level == fish.time_to_catch:
-            if is_lucky == True:
+            if is_lucky:
                 diver.hit(fish)
-                return f'{diver_name} hits a {fish.points}pt. {fish_name}.'
+                result = f'{diver_name} hits a {fish.points:.1f}pt. {fish_name}.'
             else:
                 diver.miss(fish.time_to_catch)
-                return f'{diver_name} missed a good {fish_name}.'
+                result = f'{diver_name} missed a good {fish_name}.'
         else:
             diver.hit(fish)
-            return f'{diver_name} hits a {fish.points}pt. {fish_name}.'
+            result = f'{diver_name} hits a {fish.points:.1f}pt. {fish_name}.'
 
+        if diver.oxygen_level == 0:
+            diver.update_health_status()
+
+        return result
 
 
 
