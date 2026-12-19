@@ -99,7 +99,16 @@ class NauticalCatchChallengeApp:
         for fish in diver.catch:
             data += f'{fish.fish_details()}\n'
 
-        return data
+        return data.rstrip()
 
+    def competition_statistics(self):
+        sorted_divers = sorted(self.divers, key=lambda d: (-d.competition_points, -len(d.catch), d.name))
+        filtered_divers = filter(lambda d: not d.has_health_issue, sorted_divers)
+
+        data = '**Nautical Catch Challenge Statistics**\n'
+        for diver in filtered_divers:
+            data += f'{str(diver)}\n'
+
+        return data.rstrip()
 
 
