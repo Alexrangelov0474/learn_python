@@ -39,5 +39,19 @@ class RailwayStationTests(TestCase):
         self.test_station.name = '1234'
         self.assertEqual(self.test_station.name, '1234')
 
+    def test_new_arrival_on_board_single_train(self):
+        self.test_station.new_arrival_on_board('Train 1')
+        self.assertEqual(self.test_station.arrival_trains, deque(['Train 1']))
+
+    def test_new_arrival_on_board_multiple_trains(self):
+        self.test_station.new_arrival_on_board('Train 1')
+        self.test_station.new_arrival_on_board('Train 2')
+        self.test_station.new_arrival_on_board('Train 3')
+
+        self.assertEqual(self.test_station.arrival_trains, deque(['Train 1', 'Train 2', 'Train 3']))
+
+
+
+
 if __name__ == '__main__':
     main()
